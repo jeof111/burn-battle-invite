@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Burn Battle invite</title>
+    <style>
+      body {
+        margin: 0;
+        background: #f4f0e6;
+        color: #1f3a2e;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+      }
+      main {
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 56px 24px;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.15;
+        margin: 0 0 16px;
+      }
+      p {
+        font-size: 17px;
+        line-height: 1.45;
+        margin: 0 0 16px;
+      }
+      a.button,
+      button {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 12px;
+        border-radius: 14px;
+        padding: 16px;
+        font-size: 17px;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+      }
+      a.button {
+        background: #c4552a;
+        color: #fff;
+      }
+      button {
+        background: transparent;
+        color: #1f3a2e;
+        border: 1px solid #1f3a2e;
+      }
+      button[hidden],
+      a[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="title">You've been invited to Burn Battle</h1>
+      <p id="detail">Burn Battle is a friendly challenge. This page does not ask for your weight or your workouts.</p>
+      <a class="button" id="download" href="https://testflight.apple.com/join/sqgnvkPd">Download Burn Battle</a>
+      <button type="button" id="open">Open in Burn Battle</button>
+      <p id="after">After you install the app and sign in, open this page again and tap Open in Burn Battle. The person who sent it already said yes.</p>
+    </main>
+    <script>
+      function cleanCode(value) {
+        var text = value || "";
+        try {
+          text = decodeURIComponent(text.replace(/\+/g, " "));
+        } catch (e) {
+          text = value || "";
+        }
+        return text.toUpperCase().replace(/\s+/g, "");
+      }
+      function cleanToken(value) {
+        return (value || "").trim().toLowerCase();
+      }
+      var params = new URLSearchParams(window.location.search);
+      var token = cleanToken(params.get("t") || "");
+      var code = cleanCode(params.get("c") || "");
+      var sawCode = (params.get("c") || "") !== "";
+      var sawToken = (params.get("t") || "") !== "";
+      if (!token && !code && window.location.hash) {
+        var hash = window.location.hash.replace(/^#/, "");
+        var hashParams = new URLSearchParams(hash);
+        if (hashParams.get("t")) {
+          token = cleanToken(hashParams.get("t"));
+          sawToken = true;
+        }
+        if (hashParams.get("c")) {
+          code = cleanCode(hashParams.get("c"));
+          sawCode = true;
+        }
+        if (!token && !code && /^[a-f0-9]{64}$/i.test(hash)) {
+          token = cleanToken(hash);
+          sawToken = true;
+        }
+      }
+      var challenge = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code);
+      var friend = /^[a-f0-9]{64}$/.test(token);
+      if (challenge) {
+        document.getElementById("title").textContent = "Join my Burn Battle challenge";
+        document.getElementById("detail").textContent =
+          "Burn Battle is a friendly challenge. This page does not ask for your weight or your workouts.";
+        document.getElementById("after").textContent =
+          "If Burn Battle is installed, tap Open in Burn Battle. If it is not, download it, sign in, then open this page again.";
+      } else if ((sawCode && !challenge) || (sawToken && !friend)) {
+        document.getElementById("title").textContent = "This invite link does not work";
+        document.getElementById("detail").textContent =
+          "Ask them to send a new one. This page does not ask for your weight or your workouts.";
+        document.getElementById("after").textContent = "You can still download the app with the button above.";
+        var openButton = document.getElementById("open");
+        openButton.hidden = true;
+        openButton.style.display = "none";
+      }
+      document.getElementById("open").addEventListener("click", function () {
+        if (friend) {
+          window.location.href = "burnbattle://invite/" + token;
+          return;
+        }
+        if (challenge) window.location.href = "burnbattle://join?code=" + encodeURIComponent(code);
+      });
+    </script>
+  </body>
+</html>
