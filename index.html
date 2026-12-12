@@ -3,64 +3,220 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Burn Battle invite</title>
+    <meta name="theme-color" content="#0B0D10" />
+    <title>Burn Battle Invite</title>
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="apple-touch-icon" href="icon.png" />
     <style>
+      :root {
+        --bg: #0b0d10;
+        --card: #171b21;
+        --line: #262c35;
+        --title: #f4f7fa;
+        --text: #c9d1da;
+        --muted: #8a95a3;
+        --lime: #c8ff00;
+        --lime-ink: #0b0d10;
+      }
+      * {
+        box-sizing: border-box;
+      }
       body {
         margin: 0;
-        background: #f4f0e6;
-        color: #1f3a2e;
-        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
       }
       main {
         max-width: 420px;
         margin: 0 auto;
-        padding: 56px 24px;
+        padding: 36px 20px 44px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .brand img {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        flex-shrink: 0;
+      }
+      .brand-kicker {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--lime);
+        margin: 0 0 3px;
+      }
+      .brand-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--title);
+        margin: 0;
       }
       h1 {
-        font-size: 32px;
-        line-height: 1.15;
-        margin: 0 0 16px;
+        font-size: 30px;
+        line-height: 1.14;
+        letter-spacing: -0.02em;
+        color: var(--title);
+        margin: 0 0 12px;
       }
-      p {
-        font-size: 17px;
-        line-height: 1.45;
-        margin: 0 0 16px;
+      .pitch {
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--text);
+        margin: 0 0 22px;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 24px;
       }
       a.button,
       button {
         display: block;
         width: 100%;
-        box-sizing: border-box;
-        margin-top: 12px;
         border-radius: 14px;
-        padding: 16px;
-        font-size: 17px;
+        padding: 15px 16px;
+        font-size: 16px;
         font-weight: 700;
         text-align: center;
         text-decoration: none;
+        cursor: pointer;
       }
       a.button {
-        background: #c4552a;
-        color: #fff;
+        background: var(--lime);
+        color: var(--lime-ink);
+        border: none;
       }
       button {
-        background: transparent;
-        color: #1f3a2e;
-        border: 1px solid #1f3a2e;
+        background: var(--card);
+        color: var(--title);
+        border: 1px solid var(--line);
       }
       button[hidden],
       a[hidden] {
         display: none;
       }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      .card h2 {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+      ol.steps {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      ol.steps li {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        font-size: 15px;
+        line-height: 1.42;
+      }
+      .step-num {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: rgba(200, 255, 0, 0.14);
+        color: var(--lime);
+        font-size: 12px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .step-text strong {
+        color: var(--title);
+      }
+      .info-row {
+        font-size: 14px;
+        line-height: 1.48;
+        color: var(--muted);
+        margin: 0;
+      }
+      .info-row + .info-row {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+      }
+      .info-row strong {
+        color: var(--text);
+      }
     </style>
   </head>
   <body>
     <main>
-      <h1 id="title">You've been invited to Burn Battle</h1>
-      <p id="detail">Burn Battle is a friendly challenge. This page does not ask for your weight or your workouts.</p>
-      <a class="button" id="download" href="https://testflight.apple.com/join/sqgnvkPd">Download Burn Battle</a>
-      <button type="button" id="open">Open in Burn Battle</button>
-      <p id="after">After you install the app and sign in, open this page again and tap Open in Burn Battle. The person who sent it already said yes.</p>
+      <div class="brand">
+        <img src="icon.png" alt="Burn Battle app icon" />
+        <div>
+          <p class="brand-kicker" id="kicker">Friend Invite</p>
+          <p class="brand-name">Burn Battle</p>
+        </div>
+      </div>
+
+      <h1 id="title">You've been invited to beta test Burn Battle</h1>
+      <p class="pitch" id="detail">
+        Friendly calorie-burn competitions scored by calories burned per kg of body weight—so body size doesn't decide the winner.
+      </p>
+
+      <div class="actions">
+        <a class="button" id="download" href="https://testflight.apple.com/join/sqgnvkPd">Download Burn Battle</a>
+        <button type="button" id="open">Open in Burn Battle</button>
+      </div>
+
+      <section class="card" id="steps-card">
+        <h2>How to join</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <span class="step-text">Tap <strong>Download Burn Battle</strong> to install via Apple TestFlight.</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span class="step-text">Sign in and connect <strong>Apple Health</strong>.</span>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <span class="step-text" id="step3">Come back to this link and tap <strong>Open in Burn Battle</strong>.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <p class="info-row">
+          <strong>Works with your tracker:</strong> Runs on iPhone with Apple Watch, Garmin, Fitbit, WHOOP, Oura, Polar, and Amazfit via Apple Health.
+        </p>
+        <p class="info-row">
+          <strong>Your weight stays private:</strong> This page never asks for your weight or workouts, and friends only ever see your score.
+        </p>
+        <p class="info-row">
+          <strong>In development:</strong> Burn Battle is currently in early beta on Apple TestFlight—thanks for testing it out, and feedback is always welcome in the app.
+        </p>
+      </section>
     </main>
     <script>
       function cleanCode(value) {
@@ -99,19 +255,19 @@
       var challenge = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code);
       var friend = /^[a-f0-9]{64}$/.test(token);
       if (challenge) {
+        document.getElementById("kicker").textContent = "Challenge Invite";
         document.getElementById("title").textContent = "Join my Burn Battle challenge";
-        document.getElementById("detail").textContent =
-          "Burn Battle is a friendly challenge. This page does not ask for your weight or your workouts.";
-        document.getElementById("after").textContent =
-          "If Burn Battle is installed, tap Open in Burn Battle. If it is not, download it, sign in, then open this page again.";
+        document.getElementById("step3").innerHTML =
+          "Come back to this link and tap <strong>Open in Burn Battle</strong> to jump straight into the challenge.";
       } else if ((sawCode && !challenge) || (sawToken && !friend)) {
+        document.getElementById("kicker").textContent = "Invalid Link";
         document.getElementById("title").textContent = "This invite link does not work";
         document.getElementById("detail").textContent =
-          "Ask them to send a new one. This page does not ask for your weight or your workouts.";
-        document.getElementById("after").textContent = "You can still download the app with the button above.";
+          "Ask your friend to send a new link. You can still download Burn Battle below.";
         var openButton = document.getElementById("open");
         openButton.hidden = true;
         openButton.style.display = "none";
+        document.getElementById("steps-card").style.display = "none";
       }
       document.getElementById("open").addEventListener("click", function () {
         if (friend) {
